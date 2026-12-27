@@ -90,39 +90,39 @@ export const LOADOUTS = {
   }
 };
 
-// Rebalanced 4-tier difficulty table
+// Rebalanced 4-tier difficulty table (punchy ~60s stage pacing per act)
 export const RANKS = [
   {
     name: '初級', en: 'Easy',
-    density: 0.62, speed: 0.82,
-    bossHpMul: 0.78, midHpMul: 0.78,
+    density: 0.55, speed: 0.78,
+    bossHpMul: 0.76, midHpMul: 0.74,
     startLife: 4, startEclipse: 100,
     spellBonusMul: 0.8,
-    waveInterval: 4.1, before: 12, after: 15, extra: -1, spacing: 0.36, cooldown: 1.08
+    waveInterval: 3.4, before: 6, after: 7, extra: -2, spacing: 0.36, cooldown: 1.25
   },
   {
     name: '標準', en: 'Normal',
-    density: 0.84, speed: 0.93,
-    bossHpMul: 1.0, midHpMul: 1.0,
+    density: 0.75, speed: 0.88,
+    bossHpMul: 0.96, midHpMul: 0.92,
     startLife: 3, startEclipse: 100,
     spellBonusMul: 1.0,
-    waveInterval: 3.4, before: 15, after: 19, extra: 4, spacing: 0.29, cooldown: 0.86
+    waveInterval: 3.1, before: 8, after: 9, extra: 0, spacing: 0.31, cooldown: 1.05
   },
   {
     name: '上級', en: 'Hard',
-    density: 1.06, speed: 1.02,
-    bossHpMul: 1.22, midHpMul: 1.18,
+    density: 0.96, speed: 0.98,
+    bossHpMul: 1.18, midHpMul: 1.14,
     startLife: 3, startEclipse: 100,
     spellBonusMul: 1.35,
-    waveInterval: 2.9, before: 18, after: 22, extra: 7, spacing: 0.24, cooldown: 0.78
+    waveInterval: 2.8, before: 10, after: 12, extra: 2, spacing: 0.26, cooldown: 0.90
   },
   {
     name: '極夜', en: 'Lunatic',
-    density: 1.28, speed: 1.10,
-    bossHpMul: 1.44, midHpMul: 1.36,
+    density: 1.18, speed: 1.06,
+    bossHpMul: 1.40, midHpMul: 1.32,
     startLife: 3, startEclipse: 100,
     spellBonusMul: 1.8,
-    waveInterval: 2.5, before: 21, after: 25, extra: 10, spacing: 0.20, cooldown: 0.71
+    waveInterval: 2.5, before: 12, after: 14, extra: 4, spacing: 0.22, cooldown: 0.78
   }
 ];
 

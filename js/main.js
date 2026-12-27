@@ -1420,7 +1420,7 @@ function update(dt) {
       spawnWave(state.nextWave + (state.stage === 'beacon' ? rCfg.before : 0));
       state.nextWave++;
     }
-    if (state.routeTime >= waves * rCfg.waveInterval + 4.8) {
+    if (state.routeTime >= waves * rCfg.waveInterval + 3.2) {
       spawnBoss(state.stage === 'beacon');
       return;
     }

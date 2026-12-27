@@ -1,7 +1,7 @@
-// Touhou-inspired Web Audio Synthesizer & Sequencer for Eclipse Sonata
-// Features: ZUNpet brass (pitch-scoop + formant), resonant grand piano, koto,
-// shinobue flute, harpsichord, FM bells, taiko/suzu percussion, counter-melody
-// engine, intro + multi-section looping, and seamless external-audio hook.
+// Original Web Audio Synthesizer & Sequencer for Eclipse Sonata
+// Features: moonlead bowed-reed synth, resonant grand piano, koto, shinobue,
+// harpsichord, FM bells, taiko/suzu percussion, warm master saturation,
+// counter-melody engine, intro + multi-section looping, and beat-sync clock.
 
 const PITCH = { C: 0, D: 2, E: 4, F: 5, G: 7, A: 9, B: 11 };
 const ACC = s => (s === '#' ? 1 : s === 'b' ? -1 : 0);
@@ -17,7 +17,7 @@ const QUALITIES = {
   '': [0, 4, 7], m: [0, 3, 7], '7': [0, 4, 7, 10], m7: [0, 3, 7, 10],
   maj7: [0, 4, 7, 11], dim: [0, 3, 6], dim7: [0, 3, 6, 9],
   m7b5: [0, 3, 6, 10], sus4: [0, 5, 7], add9: [0, 4, 7, 14],
-  madd9: [0, 3, 7, 14], '6': [0, 4, 7, 9], m6: [0, 3, 7, 9]
+  madd9: [0, 3, 7, 14], '6': [0, 4, 7, 9], m6: [0, 4, 7, 9]
 };
 
 function parseChord(token) {
@@ -106,33 +106,33 @@ function compose(spec) {
 // ---- 12 Re-composed Tracks ------------------------------------------------
 export const OVERTURE = compose({
   id: 'title',
-  title: '月蝕奏鳴曲 ― 月の縁',
-  bpm: 96,
+  title: '月蝕奏鳴曲 ― 銀の序奏',
+  bpm: 112,
   introBars: 4,
-  sections: 'IIIIAAAAAAAABBBBBBBB',
+  sections: 'IIIIAAAAAAAACCCCCCCC',
   chords:
-    'Dm|Bb|Gm7|A7|' +
-    'Dm|Bb|C|F,A7|Bb|C|Am7|Dm|' +
-    'Gm7|C7|Fmaj7|Bbmaj7|Gm7|A7|Dm,Bb|A7',
+    'F#m|Dmaj7|Bm7|C#7|' +
+    'F#m|Dmaj7|E|A,C#7|Dmaj7|E|C#m7|F#m|' +
+    'Dmaj7|E|C#m7|F#m|Bm7|C#7|F#m,D|C#7',
   melody: `
-    D5:4 A5 F5 E5 | D5:8 F5:4 A5 | G5:4 Bb5 A5 G5 | A5:12 E5:4 |
-    D5:4 A5! F5 E5 | D5:6 C5:2 D5:4 F5 | G5:4 C6 Bb5 A5 | A5:8 G5:4 E5 |
-    F5:4 Bb5 A5 G5 | E5:4 G5 C6:4 Bb5 | A5:6 G5:2 E5:4 A5 | D5:12 r:4 |
-    G5:4 Bb5 D6! C6 | C6:6 Bb5:2 G5:4 E5 | A5:4 C6 F6! E6 | D6:8 Bb5:4 F5 |
-    G5:4 A5 Bb5 D6 | E6:6 C#6:2 A5:4 G5 | F5:4 A5! D6 C6 | A5:8 E5:4 A4
+    C#5:2 F#5 G#5 A5:4 G#5:2 F#5 E5 | F#5:4 A5 C#6:4 B5:2 A5 | B5:2 D6 C#6 B5 A5:4 G#5:2 F#5 | G#5:10 r:2 C#5:2 E5 |
+    F#5:3! G#5 A5:2 C#6:4 B5:2 A5 | A5:6 F#5:2 D5:4 F#5:2 A5 | G#5:2 B5 E6:4 D6:2 C#6 B5 A5 | A5:8 G#5:4 C#5:2 E5 |
+    F#5:3! A5 D6:2 C#6:4 B5:2 A5 | G#5:3 B5 E6:2 D6:4 C#6:2 B5 | G#5:4 C#6 B5:4 A5:2 G#5 | F#5:10 r:2 A5:2 C#6 |
+    D6:3! C#6 B5:2 A5:2 D6 F#6:2 E6 | E6:3! D6 C#6:2 B5:2 E6 G#6:2 F#6 | E6:4 C#6 G#5:4 B5:2 C#6 | A5:6 G#5:2 F#5:4 C#6 |
+    D6:2! C#6 B5 A5 F#5:2 B5 D6 F#6 | E#6:4 C#6 G#5:4 B5:2 C#6 | A5:4 F#5 D6:4 C#6:2 B5 | C#6:10 r:2 G#5:4
   `,
   counter: `
-    r:16 | r:16 | r:16 | r:8 A4:2 C#5 E5 G5 |
-    r:8 A4:4 G4 | F4:8 Bb4:4 A4 | G4:8 E4:4 G4 | F4:8 E4:4 C#4 |
-    D4:8 F4:4 Bb4 | G4:8 C5:4 G4 | E4:8 A4:4 C5 | F4:8 A4:4 D5 |
-    Bb4:4 D5 G5 F5 | E5:4 G5 C6 G5 | C5:4 F5 A5 G5 | F5:4 Bb5 D6 Bb5 |
-    Bb4:4 D5 G5 Bb5 | A4:4 C#5 E5 A5 | D5:4 F5 A5 D6 | C#6:8 A5:4 E5
+    r:16 | r:16 | r:16 | r:8 G#4:2 B4 C#5 E#5 |
+    A4:4 C#5 F#5 E5 | F#4:4 A4 D5 C#5 | G#4:4 B4 E5 D5 | C#5:8 G#4:4 E#4 |
+    A4:4 D5 F#5 E5 | B4:4 E5 G#5 F#5 | E4:4 G#4 C#5 B4 | A4:8 F#4:4 C#5 |
+    F#5:2 A5 D6 A5 F#5 A5 D6 A5 | G#5:2 B5 E6 B5 G#5 B5 E6 B5 | G#5:2 C#6 E6 C#6 G#5 C#6 E6 C#6 | A5:2 C#6 F#6 C#6 A5 C#6 F#6 C#6 |
+    B5:2 D6 F#6 D6 B5 D6 F#6 D6 | C#6:2 E#6 G#6 E#6 C#6 G#5 E#5 C#5 | A5:2 C#6 F#6 C#6 F#5 A5 D6 A5 | G#5:8 E#5:4 C#5:4
   `,
   lead: 'piano',
-  double: ['glass', 12],
-  counterVoice: 'shinobue',
+  double: ['bell', 12],
+  counterVoice: 'moonlead',
   pad: 'strings',
-  arp: 'piano',
+  arp: 'glass',
   arpPattern: 'waltzRoll',
   drums: 'soft',
   bass: 'long',
@@ -144,38 +144,38 @@ export const MUSIC_BOOK = [
   [
     compose({
       id: 'st1_stage',
-      title: '水面に灯る道',
-      bpm: 146,
+      title: '水面に灯る道 ― 銀波',
+      bpm: 154,
       introBars: 4,
       sections: 'IIIIAAAAAAAABBBBBBBBCCCCCCCC',
       chords:
-        'Dm|Bb|Gm7|A7|' +
-        'Dm|Bb|C|Am7|Dm|Bb|Gm7|A7|' +
-        'Bb|C|Am7|Dm|Gm7|C|F,A7|Dm|' +
-        'Bb|C|Am7|Dm|Gm7|A7|Dm,C|Bb,A7',
+        'Em|C|Am7|B7|' +
+        'Em|C|D|Bm7|Em|C|Am7|B7|' +
+        'C|D|Bm7|Em|Am7|D|G,B7|Em|' +
+        'C|D|Bm7|Em|Am7|B7|Em,D|C,B7',
       melody: `
-        D5:2 A5 F5 E5 D5:2 F5 A5:4 | Bb5:4 A5 G5 F5:2 D5 | G5:2 A5 Bb5 D6 C6:4 Bb5:2 A5 | A5:8 r:4 E5:2 G5 |
-        A5:2! D6 E6 F6:4 E6:2 D6 A5 | Bb5:6 C6:2 Bb5 A5 G5 F5 | G5:2 E5 G5 C6:4 Bb5:2 A5 G5 | A5:10 r:2 G5:2 A5 |
-        A5:2! D6 E6 F6:4 A6:2 G6 F6 | D6:6 C6:2 Bb5 A5 G5 F5 | G5:2 Bb5 D6 C6:4 Bb5:2 A5 G5 | A5:8 E5:4 A5:4 |
-        Bb5:3 C6 D6:2 C6:4 Bb5:2 A5 | G5:3 A5 C6:2 Bb5:4 A5:2 G5 | A5:4 E5 C6:4 B5:2 A5 | A5:10 r:2 G5:2 A5 |
-        Bb5:4 A5:2 G5 D6:4 C6:2 Bb5 | C6:4 Bb5:2 A5 G5:4 E5 | F5:4 A5 G5:2 E5 C#5:4 | D5:10 r:2 A5:2 C6 |
-        D6:3! C6 Bb5:2 F5:2 Bb5 D6 F6:2 | E6:3! D6 C6:2 G5:2 C6 E6 G6:2 | E6:4 C6 A5:4 G5:2 A5 | F6:6 E6:2 D6:4 A5 |
-        Bb5:2 D6 G6:4 F6:2 E6 D6:4 | E6:4 C#6 A5:4 G5:2 A5 | D6:2 A5 F5 E5 D5:2 F5 A5 C6 | D6:4 A5 G5 E5
+        E5:2 B5 G5 F#5 E5:2 G5 B5:4 | C6:4 B5 A5 G5:2 E5 | A5:2 B5 C6 E6 D6:4 C6:2 B5 | B5:8 r:4 F#5:2 A5 |
+        B5:2! E6 F#6 G6:4 F#6:2 E6 B5 | C6:6 D6:2 C6 B5 A5 G5 | A5:2 F#5 A5 D6:4 C6:2 B5 A5 | B5:10 r:2 A5:2 B5 |
+        B5:2! E6 F#6 G6:4 B6:2 A6 G6 | E6:6 D6:2 C6 B5 A5 G5 | A5:2 C6 E6 D6:4 C6:2 B5 A5 | B5:8 F#5:4 B5:4 |
+        C6:3 D6 E6:2 D6:4 C6:2 B5 | A5:3 B5 D6:2 C6:4 B5:2 A5 | B5:4 F#5 D6:4 C#6:2 B5 | B5:10 r:2 A5:2 B5 |
+        C6:4 B5:2 A5 E6:4 D6:2 C6 | D6:4 C6:2 B5 A5:4 F#5 | G5:4 B5 A5:2 F#5 D#5:4 | E5:10 r:2 B5:2 D6 |
+        E6:3! D6 C6:2 G5:2 C6 E6 G6:2 | F#6:3! E6 D6:2 A5:2 D6 F#6 A6:2 | F#6:4 D6 B5:4 A5:2 B5 | G6:6 F#6:2 E6:4 B5 |
+        C6:2 E6 A6:4 G6:2 F#6 E6:4 | F#6:4 D#6 B5:4 A5:2 B5 | E6:2 B5 G5 F#5 E5:2 G5 B5 D6 | E6:4 B5 A5 F#5
       `,
       counter: `
-        r:16 | r:16 | r:16 | r:16 |
-        r:8 A4:2 D5 F5 A5 | r:8 F4:2 Bb4 D5 F5 | r:8 G4:2 C5 E5 G5 | E5:4 A4:4 E5:4 C#5:4 |
-        r:8 A4:2 D5 F5 A5 | r:8 F4:2 Bb4 D5 F5 | r:8 G4:2 Bb4 D5 G5 | A4:2 C#5 E5 A5 C#6:4 A5:4 |
-        F4:4 Bb4 D5 F5 | G4:4 C5 E5 G5 | E4:4 A4 C5 E5 | F4:4 A4 D5 F5 |
-        G4:4 Bb4 D5 G5 | E4:4 G4 C5 E5 | F4:4 C5 E4:4 A4 | D4:2 F4 A4 D5 F5:4 D5:4 |
-        F5:2 Bb5 D6 F5 G5 Bb5 D6 G5 | G5:2 C6 E6 G5 A5 C6 E6 G5 | A5:2 C6 E6 A5 G5 B5 E6 G5 | F5:2 A5 D6 F5 A5 D6 F6 A5 |
-        G5:2 Bb5 D6 G5 Bb5 D6 G6 D6 | A5:2 C#6 E6 A5 G5 C#6 E6 G5 | F5:2 A5 D6 F5 E5 G5 C6 E5 | D5:2 F5 Bb5 D5 E5 G5 C#6 A5
+        r:16 | r:16 | r:16 | r:8 B4:2 D#5 F#5 B5 |
+        r:8 B4:2 E5 G5 B5 | r:8 G4:2 C5 E5 G5 | r:8 A4:2 D5 F#5 A5 | F#5:4 B4:4 F#5:4 D#5:4 |
+        r:8 B4:2 E5 G5 B5 | r:8 G4:2 C5 E5 G5 | r:8 A4:2 C5 E5 A5 | B4:2 D#5 F#5 B5 D#6:4 B5:4 |
+        G4:4 C5 E5 G5 | A4:4 D5 F#5 A5 | F#4:4 B4 D5 F#5 | G4:4 B4 E5 G5 |
+        A4:4 C5 E5 A5 | F#4:4 A4 D5 F#5 | G4:4 D5 F#4:4 B4 | E4:2 G4 B4 E5 G5:4 E5:4 |
+        G5:2 C6 E6 G5 A5 C6 E6 A5 | A5:2 D6 F#6 A5 B5 D6 F#6 A5 | B5:2 D6 F#6 B5 A5 C#6 F#6 A5 | G5:2 B5 E6 G5 B5 E6 G6 B5 |
+        A5:2 C6 E6 A5 C6 E6 A6 E6 | B5:2 D#6 F#6 B5 A5 D#6 F#6 A5 | G5:2 B5 E6 G5 F#5 A5 D6 F#5 | E5:2 G5 C6 E5 F#5 A5 D#6 B5
       `,
-      lead: 'shinobue',
-      double: ['koto', 0],
-      counterVoice: 'piano',
+      lead: 'piano',
+      double: ['moonlead', 0],
+      counterVoice: 'koto',
       pad: 'strings',
-      arp: 'koto',
+      arp: 'bell',
       arpPattern: 'waGallop',
       drums: 'rock',
       bass: 'gallop',
@@ -738,7 +738,19 @@ export function createAudioEngine(onTrackChange) {
 
     const hp = filter('highpass', 30, 0.7);
     const presence = filter('peaking', 2600, 0.9);
-    presence.gain.value = 1.8;
+    presence.gain.value = 1.6;
+    const air = filter('highshelf', 7500);
+    air.gain.value = 2.2;
+
+    // Gentle warm tape saturation for fuller harmonics
+    const shaper = audio.createWaveShaper();
+    const curve = new Float32Array(256);
+    for (let i = 0; i < 256; i++) {
+      const x = (i * 2) / 255 - 1;
+      curve[i] = Math.tanh(x * 1.45) / Math.tanh(1.45);
+    }
+    shaper.curve = curve;
+    shaper.oversample = '2x';
 
     const comp = audio.createDynamicsCompressor();
     comp.threshold.value = -14;
@@ -747,7 +759,7 @@ export function createAudioEngine(onTrackChange) {
     comp.attack.value = 0.004;
     comp.release.value = 0.18;
 
-    master.connect(hp).connect(presence).connect(comp).connect(audio.destination);
+    master.connect(hp).connect(presence).connect(air).connect(shaper).connect(comp).connect(audio.destination);
 
     // Rich dark stereo hall impulse response
     const sr = audio.sampleRate, length = Math.floor(sr * 2.4);
