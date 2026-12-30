@@ -5,7 +5,7 @@ import {
   LOADOUTS, RANKS, CHAPTERS, CODA, PROLOGUES, EXCHANGES, ENDINGS
 } from './data.js';
 import { createAudioEngine, OVERTURE, MUSIC_BOOK, HIDDEN_THEME } from './audio.js';
-import { FORMS, SPIRITS, CONVOYS, clamp, rnd, createBulletEngine, followConvoy } from './patterns.js';
+import { FORMS, SPIRITS, STAGE_ROSTERS, clamp, rnd, createBulletEngine, followConvoy } from './patterns.js';
 import { createRenderer } from './render.js';
 
 // ---- DOM References -------------------------------------------------------
@@ -967,20 +967,90 @@ function spawnBoss(final, secret = false) {
 }
 
 function spawnWave(index) {
-  const local = state.chapterIndex > 0 && index % 3 !== 1;
-  const kind = local ? 'mob' + (state.chapterIndex + 1) : CONVOYS[(index + state.chapterIndex * 2) % CONVOYS.length];
+  const roster = STAGE_ROSTERS[state.chapterIndex] || STAGE_ROSTERS[0];
+  const entry = roster[index % roster.length];
+  const kind = entry.kind;
+  const form = entry.form || 'stream';
+  const spec = SPIRITS[kind];
   const side = index % 2 ? 1 : -1;
   const rCfg = RANKS[state.rank];
-  const cnt = Math.max(3, (kind === 'turtle' ? 4 : 6) + (index % 3) + rCfg.extra);
   const hpScale = 0.9 + state.chapterIndex * 0.14 + state.rank * 0.1;
+
+  if (form === 'elite' || spec.elite) {
+    // 2-3 larger hovering stage-themed guardians in balanced positions
+    const eliteCnt = state.rank >= 2 ? 3 : 2;
+    const xs = eliteCnt === 3 ? [118, WIDTH / 2, WIDTH - 118] : [148, WIDTH - 148];
+    for (let i = 0; i < eliteCnt; i++) {
+      state.enemies.push({
+        kind,
+        elite: true,
+        side: i % 2 ? -1 : 1,
+        baseX: xs[i],
+        hoverY: 122 + (i % 2) * 34,
+        x: xs[i], y: -60,
+        age: -i * 0.28,
+        radius: spec.size * 0.34,
+        hp: Math.round(spec.hp * hpScale),
+        volley: 0,
+        cooldown: 0.72 + i * 0.22,
+        hitFlash: 0
+      });
+    }
+    return;
+  }
+
+  if (form === 'flank') {
+    // Dual symmetric streams entering from both left and right flanks
+    const perSide = Math.max(2, 3 + Math.floor(rCfg.extra / 2));
+    for (let i = 0; i < perSide; i++) {
+      for (const s of [-1, 1]) {
+        state.enemies.push({
+          kind, side: s,
+          baseX: s < 0 ? 128 : WIDTH - 128,
+          x: -100, y: -90,
+          age: -i * rCfg.spacing,
+          radius: spec.size * 0.3,
+          hp: Math.round(spec.hp * hpScale),
+          volley: 0,
+          cooldown: 0.62 + (i % 3) * 0.18,
+          hitFlash: 0
+        });
+      }
+    }
+    return;
+  }
+
+  if (form === 'vform') {
+    // Spread V-formation descending across the lane
+    const cnt = Math.max(3, 5 + rCfg.extra);
+    const mid = (cnt - 1) / 2;
+    for (let i = 0; i < cnt; i++) {
+      const off = i - mid;
+      state.enemies.push({
+        kind, side: off < 0 ? -1 : 1,
+        baseX: clamp(WIDTH / 2 + off * 68, 72, WIDTH - 72),
+        x: -100, y: -90,
+        age: -Math.abs(off) * 0.22,
+        radius: spec.size * 0.3,
+        hp: Math.round(spec.hp * hpScale),
+        volley: 0,
+        cooldown: 0.65 + Math.abs(off) * 0.14,
+        hitFlash: 0
+      });
+    }
+    return;
+  }
+
+  // Standard sweeping stream
+  const cnt = Math.max(3, (kind === 'turtle' ? 4 : 5) + (index % 2) + rCfg.extra);
   for (let i = 0; i < cnt; i++) {
     state.enemies.push({
       kind, side,
       baseX: 130 + (index * 79) % 230,
       x: -100, y: -90,
       age: -i * rCfg.spacing,
-      radius: SPIRITS[kind].size * 0.3,
-      hp: Math.round(SPIRITS[kind].hp * hpScale),
+      radius: spec.size * 0.3,
+      hp: Math.round(spec.hp * hpScale),
       volley: 0,
       cooldown: 0.55 + (i % 3) * 0.16,
       hitFlash: 0
@@ -1013,14 +1083,19 @@ function damageEnemy(enemy, amount) {
   const onBeat = state.beat.onBeat;
   if (!mid && !final) {
     state.drops.push({ x: enemy.x, y: enemy.y, kind: nextDrop() });
+    if (enemy.elite) {
+      state.drops.push({ x: enemy.x - 14, y: enemy.y - 6, kind: 'coin' });
+      state.drops.push({ x: enemy.x + 14, y: enemy.y - 6, kind: state.power < MAX_POWER ? 'power' : 'starBonus' });
+      spawnRing(enemy.x, enemy.y, '#ffe4a4', 10, 88, 0.34);
+    }
     audio.soundCue('kill');
     if (onBeat) {
-      addChordResonance(enemy.x, enemy.y, 1);
-      addEclipseGauge(2.2);
+      addChordResonance(enemy.x, enemy.y, enemy.elite ? 2 : 1);
+      addEclipseGauge(enemy.elite ? 4.5 : 2.2);
       spawnRing(enemy.x, enemy.y, '#ffe89c', 8, 42, 0.24);
     }
   }
-  const basePts = final ? 8000 : mid ? 2500 : 320;
+  const basePts = final ? 8000 : mid ? 2500 : enemy.elite ? 680 : 320;
   state.score += Math.round(basePts * getChordMultiplier() * (onBeat ? 1.25 : 1));
   burst(enemy.x, enemy.y, final ? '#ffe4a4' : '#91f3cf', final ? 54 : 14);
   if (final) {
@@ -1258,7 +1333,7 @@ function updateShots(dt) {
     if (state.warning || state.stage.endsWith('Reward') || state.mode !== 'playing') break;
   }
   state.shots = state.shots.filter(s => s.y > -20);
-  state.enemies = state.enemies.filter(e => e.hp > 0 && e.y < HEIGHT + 35 && (e.kind !== 'crane' || e.age * 1.24 < 5));
+  state.enemies = state.enemies.filter(e => e.hp > 0 && e.y < HEIGHT + 35 && ((e.kind !== 'crane' && e.kind !== 'st3_tengu') || e.age * 1.24 < 5));
 }
 
 function takeHit() {

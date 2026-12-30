@@ -113,18 +113,92 @@ export function bulletSprite(form, color, phase = phaseForColor(color)) {
 }
 
 export const SPIRITS = {
-  mob2:     { size: 48, hp: 7,  speed: 148, interval: 2.9 },
-  mob3:     { size: 48, hp: 6,  speed: 145, interval: 2.8 },
-  mob4:     { size: 52, hp: 8,  speed: 135, interval: 3.1 },
-  mob5:     { size: 54, hp: 9,  speed: 124, interval: 3.3 },
-  fox:      { size: 46, hp: 5,  speed: 125, interval: 3.1 },
-  moth:     { size: 54, hp: 6,  speed: 142, interval: 3.3 },
-  crane:    { size: 50, hp: 4,  speed: 158, interval: 2.8 },
-  turtle:   { size: 56, hp: 11, speed: 100, interval: 3.8 },
-  umbrella: { size: 48, hp: 6,  speed: 131, interval: 3.2 }
+  mob2:          { size: 48, hp: 7,  speed: 148, interval: 2.9 },
+  mob3:          { size: 48, hp: 6,  speed: 145, interval: 2.8 },
+  mob4:          { size: 52, hp: 8,  speed: 135, interval: 3.1 },
+  mob5:          { size: 54, hp: 9,  speed: 124, interval: 3.3 },
+  fox:           { size: 46, hp: 5,  speed: 125, interval: 3.1 },
+  moth:          { size: 54, hp: 6,  speed: 142, interval: 3.3 },
+  crane:         { size: 50, hp: 4,  speed: 158, interval: 2.8 },
+  turtle:        { size: 56, hp: 11, speed: 100, interval: 3.8 },
+  umbrella:      { size: 48, hp: 6,  speed: 131, interval: 3.2 },
+  // Stage 1: 夜の参道
+  st1_lantern:   { size: 62, hp: 13, speed: 108, interval: 2.6, elite: true },
+  st1_koi:       { size: 54, hp: 6,  speed: 152, interval: 2.7 },
+  // Stage 2: 水晶の底流
+  st2_jelly:     { size: 56, hp: 8,  speed: 120, interval: 2.7 },
+  st2_prism:     { size: 64, hp: 15, speed: 105, interval: 2.5, elite: true },
+  // Stage 3: 紅葉の渡廊
+  st3_tengu:     { size: 54, hp: 7,  speed: 165, interval: 2.5 },
+  st3_biwa:      { size: 64, hp: 15, speed: 104, interval: 2.6, elite: true },
+  // Stage 4: 雪鐘の峠
+  st4_owl:       { size: 58, hp: 8,  speed: 155, interval: 2.6 },
+  st4_bell:      { size: 64, hp: 16, speed: 102, interval: 2.7, elite: true },
+  // Stage 5: 蝕月の浮宮
+  st5_astrolabe: { size: 66, hp: 18, speed: 100, interval: 2.4, elite: true },
+  st5_seraph:    { size: 62, hp: 13, speed: 138, interval: 2.5, elite: true }
 };
 
-export const CONVOYS = ['fox', 'crane', 'moth', 'turtle', 'umbrella', 'crane', 'fox', 'umbrella', 'moth', 'turtle'];
+export const CONVOYS = ['fox', 'crane', 'moth', 'turtle', 'umbrella'];
+
+// Stage-specific handcrafted wave rosters (kind + formation) so every act feels distinct!
+export const STAGE_ROSTERS = [
+  // Stage 1: 夜の参道 (Shrine lanterns, spectral koi, shrine spirits)
+  [
+    { kind: 'st1_koi',     form: 'stream' },
+    { kind: 'fox',         form: 'flank'  },
+    { kind: 'st1_lantern', form: 'elite'  },
+    { kind: 'umbrella',    form: 'vform'  },
+    { kind: 'st1_koi',     form: 'flank'  },
+    { kind: 'crane',       form: 'stream' },
+    { kind: 'st1_lantern', form: 'elite'  },
+    { kind: 'fox',         form: 'vform'  }
+  ],
+  // Stage 2: 水晶の底流 (Crystal jellyfish, mirror prisms, deepwater spirits)
+  [
+    { kind: 'st2_jelly',   form: 'stream' },
+    { kind: 'mob2',        form: 'flank'  },
+    { kind: 'st2_prism',   form: 'elite'  },
+    { kind: 'st2_jelly',   form: 'vform'  },
+    { kind: 'turtle',      form: 'flank'  },
+    { kind: 'mob2',        form: 'stream' },
+    { kind: 'st2_prism',   form: 'elite'  },
+    { kind: 'st2_jelly',   form: 'flank'  }
+  ],
+  // Stage 3: 紅葉の渡廊 (Crow tengu, haunted biwa, autumn spirits)
+  [
+    { kind: 'st3_tengu',   form: 'flank'  },
+    { kind: 'mob3',        form: 'stream' },
+    { kind: 'st3_biwa',    form: 'elite'  },
+    { kind: 'st3_tengu',   form: 'vform'  },
+    { kind: 'moth',        form: 'stream' },
+    { kind: 'st3_biwa',    form: 'elite'  },
+    { kind: 'mob3',        form: 'flank'  },
+    { kind: 'st3_tengu',   form: 'stream' }
+  ],
+  // Stage 4: 雪鐘の峠 (Frost owls, frosted bells, snow spirits)
+  [
+    { kind: 'st4_owl',     form: 'flank'  },
+    { kind: 'mob4',        form: 'stream' },
+    { kind: 'st4_bell',    form: 'elite'  },
+    { kind: 'st4_owl',     form: 'vform'  },
+    { kind: 'crane',       form: 'flank'  },
+    { kind: 'st4_bell',    form: 'elite'  },
+    { kind: 'mob4',        form: 'vform'  },
+    { kind: 'st4_owl',     form: 'stream' }
+  ],
+  // Stage 5: 蝕月の浮宮 (Celestial astrolabes, lunar seraphs, eclipse spirits)
+  [
+    { kind: 'mob5',          form: 'stream' },
+    { kind: 'st5_seraph',    form: 'elite'  },
+    { kind: 'st5_astrolabe', form: 'elite'  },
+    { kind: 'moth',          form: 'flank'  },
+    { kind: 'st5_seraph',    form: 'flank'  },
+    { kind: 'mob5',          form: 'vform'  },
+    { kind: 'st5_astrolabe', form: 'elite'  },
+    { kind: 'st5_seraph',    form: 'elite'  }
+  ]
+];
 
 export const clamp = (v, lo, hi) => Math.max(lo, Math.min(hi, v));
 export const rnd = (a, b) => a + Math.random() * (b - a);
@@ -552,7 +626,52 @@ export function createBulletEngine(getState) {
     mob2:     (e, a) => fanOf(e.x, e.y, a, byRank([1, 3, 3, 5]), 0.16, 168, 'rice', 'cyan'),
     mob3:     (e, a) => fanOf(e.x, e.y, a, byRank([2, 3, 4, 5]), 0.3, 150, 'petal', 'orange', { g: 45 }),
     mob4:     (e, a) => ringOf(e.x, e.y, byRank([6, 8, 10, 12]), a, 105, 'orb', 'white'),
-    mob5:     (e, a) => fanOf(e.x, e.y, a, byRank([1, 3, 3, 5]), 0.18, 140, 'star', 'purple')
+    mob5:     (e, a) => fanOf(e.x, e.y, a, byRank([1, 3, 3, 5]), 0.18, 140, 'star', 'purple'),
+    // Stage 1: Lantern (dual-polarity shrine ring) & Lunar Koi (sweeping wave)
+    st1_lantern: (e, a, k) => {
+      const n = byRank([6, 8, 10, 12]);
+      ringOf(e.x, e.y, n, a, 112, 'orb', k % 2 ? 'orange' : 'gold');
+      fanOf(e.x, e.y, a, byRank([1, 3, 3, 5]), 0.18, 158, 'rice', k % 2 ? 'gold' : 'red');
+    },
+    st1_koi: (e, a, k) => {
+      fanOf(e.x, e.y, a, byRank([2, 3, 4, 5]), 0.22, 152, 'petal', k % 2 ? 'white' : 'blue');
+    },
+    // Stage 2: Crystal Jellyfish (expanding bi-polarity pulse) & Mirror Prism (ricochet kunai)
+    st2_jelly: (e, a, k) => {
+      ringOf(e.x, e.y, byRank([6, 8, 10, 12]), k * 0.35, 108, 'ball', k % 2 ? 'purple' : 'cyan');
+    },
+    st2_prism: (e, a, k) => {
+      fanOf(e.x, e.y, a, byRank([3, 3, 5, 5]), 0.15, 178, 'kunai', 'cyan', { bounce: 1 });
+      fanOf(e.x, e.y, a, byRank([1, 2, 3, 4]), 0.32, 122, 'orb', 'purple');
+    },
+    // Stage 3: Crow Tengu (fast swooping feathers) & Haunted Biwa (musical note + petal chord)
+    st3_tengu: (e, a, k) => {
+      fanOf(e.x, e.y, a, byRank([2, 3, 5, 5]), 0.14, 188, 'petal', k % 2 ? 'gold' : 'red');
+    },
+    st3_biwa: (e, a, k) => {
+      const n = byRank([6, 8, 10, 12]);
+      ringOf(e.x, e.y, n, a, 118, 'note', k % 2 ? 'gold' : 'orange');
+      fanOf(e.x, e.y, a, byRank([2, 3, 3, 5]), 0.24, 150, 'petal', 'red', { g: 35 });
+    },
+    // Stage 4: Frost Owl (wing-spread ice feathers) & Frosted Bell (delayed echo rings)
+    st4_owl: (e, a, k) => {
+      fanOf(e.x, e.y, a, byRank([3, 3, 5, 5]), 0.22, 168, 'kunai', k % 2 ? 'white' : 'blue');
+    },
+    st4_bell: (e, a, k) => {
+      const n = byRank([8, 10, 12, 14]);
+      ringOf(e.x, e.y, n, k * 0.22, 116, 'ball', 'white');
+      ringOf(e.x, e.y, n, k * 0.22 + Math.PI / n, 96, 'orb', 'blue', { delay: 0.18 });
+    },
+    // Stage 5: Astrolabe (counter-rotating eclipse spiral) & Lunar Seraph (aimed gold+purple lance)
+    st5_astrolabe: (e, a, k) => {
+      const n = byRank([6, 8, 10, 12]);
+      ringOf(e.x, e.y, n, k * 0.4, 122, 'star', 'gold', { w: 0.28, wEnd: 1.8 });
+      ringOf(e.x, e.y, n, -k * 0.4, 102, 'orb', 'purple', { w: -0.28, wEnd: 1.8 });
+    },
+    st5_seraph: (e, a, k) => {
+      fanOf(e.x, e.y, a, byRank([3, 3, 5, 5]), 0.16, 178, 'rice', k % 2 ? 'gold' : 'purple');
+      fanOf(e.x, e.y, a, byRank([1, 2, 3, 3]), 0.34, 128, 'star', k % 2 ? 'purple' : 'white');
+    }
   };
 
   function currentPattern(e) {
@@ -568,7 +687,7 @@ export function createBulletEngine(getState) {
       return;
     }
     const r = getState().rank;
-    mobStyles[enemy.kind](enemy, aimFrom(enemy.x, enemy.y));
+    mobStyles[enemy.kind](enemy, aimFrom(enemy.x, enemy.y), n);
     enemy.cooldown = SPIRITS[enemy.kind].interval * RANKS[r].cooldown - 0.1 * r;
   }
 
@@ -577,7 +696,28 @@ export function createBulletEngine(getState) {
 
 export function followConvoy(enemy) {
   const t = enemy.age * 1.24, side = enemy.side;
-  if (enemy.kind === 'mob2') {
+  if (enemy.elite) {
+    // Elite enemies glide smoothly down to a hover altitude, sway gracefully, then depart
+    const hoverY = enemy.hoverY || 145;
+    const enter = Math.min(1, t / 1.4);
+    const leave = Math.max(0, t - 6.2);
+    enemy.x = enemy.baseX + side * 38 * Math.sin(t * 1.05);
+    enemy.y = -40 + (hoverY + 40) * (1 - (1 - enter) ** 2) + leave * leave * 38;
+    return;
+  }
+  if (enemy.kind === 'st1_koi') {
+    enemy.x = enemy.baseX + side * 86 * Math.sin(t * 1.8);
+    enemy.y = -36 + 106 * t + 18 * Math.cos(t * 3.2);
+  } else if (enemy.kind === 'st2_jelly') {
+    enemy.x = enemy.baseX + side * 52 * Math.sin(t * 1.1);
+    enemy.y = -40 + 78 * t + 26 * Math.sin(t * 2.6);
+  } else if (enemy.kind === 'st3_tengu') {
+    enemy.x = WIDTH / 2 + side * (250 - 155 * t) + side * 35 * Math.sin(t * 2.4);
+    enemy.y = 42 + 64 * t + 42 * Math.sin(t * 1.4);
+  } else if (enemy.kind === 'st4_owl') {
+    enemy.x = enemy.baseX + side * 124 * Math.sin(t * 1.35);
+    enemy.y = -38 + 94 * t + 36 * Math.abs(Math.cos(t * 1.6));
+  } else if (enemy.kind === 'mob2') {
     enemy.x = enemy.baseX + side * 72 * Math.sin(2 * t);
     enemy.y = -35 + t * 94 + 22 * Math.sin(3 * t);
   } else if (enemy.kind === 'mob3') {

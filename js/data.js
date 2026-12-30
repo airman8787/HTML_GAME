@@ -45,6 +45,16 @@ export const ASSET_PATHS = {
   moth: 'assets/sprites/moth.webp',
   turtle: 'assets/sprites/turtle.webp',
   umbrella: 'assets/sprites/umbrella.webp',
+  st1_lantern: 'assets/sprites/st1_lantern.webp',
+  st1_koi: 'assets/sprites/st1_koi.webp',
+  st2_jelly: 'assets/sprites/st2_jelly.webp',
+  st2_prism: 'assets/sprites/st2_prism.webp',
+  st3_tengu: 'assets/sprites/st3_tengu.webp',
+  st3_biwa: 'assets/sprites/st3_biwa.webp',
+  st4_owl: 'assets/sprites/st4_owl.webp',
+  st4_bell: 'assets/sprites/st4_bell.webp',
+  st5_astrolabe: 'assets/sprites/st5_astrolabe.webp',
+  st5_seraph: 'assets/sprites/st5_seraph.webp',
   coin: 'assets/sprites/coin.webp',
   power: 'assets/sprites/power.webp'
 };
